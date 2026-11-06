@@ -41,4 +41,5 @@ Pointers to the feature and engineering docs. Open the one that matches the area
 ## Other
 
 - `rocket-landing/.claude/deploy-railway.md` for hosting the landing page on Railway (project `rocket-app`, Dockerfile, manual deploy).
+- `rocket-docs/.claude/deploy-railway.md` for hosting the user manual (Vite + React, same stack as rocket-landing) on Railway — not deployed yet, first-deploy steps included.
 - The software factory is the standalone project `~/data/rocket/rocket-factory` (home `~/.factory`, project `rocket`, global `/factory` command). Rocket's old in-repo copy is archived in `~/data/rocket/Archive/rocket-tools-factory/`.
