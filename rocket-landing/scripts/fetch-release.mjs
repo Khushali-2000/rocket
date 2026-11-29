@@ -1,9 +1,15 @@
 #!/usr/bin/env node
-// Pulls the latest GitHub release for Snehal1112/rocket and writes the
+// Pulls the current GitHub release for Snehal1112/rocket and writes the
 // per-platform direct-download asset URLs to src/data/release.json. Runs
 // before dev/build so the download cards never point at a stale version.
 // Keeps the previous file on failure (offline dev, rate limits) so the
 // build still has a usable, if slightly stale, set of links.
+//
+// In CI, a tag push resolves the release by that exact tag instead of
+// "latest". release.yml publishes releases as drafts, and GitHub's
+// "latest release" endpoint skips drafts, so right after tagging it would
+// otherwise still return the previous published release. Fetching by tag
+// picks up the just-tagged release (draft or not) immediately.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -18,13 +24,20 @@ const ASSET_MATCHERS = {
   windows: (name) => name.endsWith('_x64-setup.exe'),
 };
 
+function releaseUrl() {
+  if (process.env.GITHUB_REF_TYPE === 'tag' && process.env.GITHUB_REF_NAME) {
+    return `https://api.github.com/repos/${REPO}/releases/tags/${process.env.GITHUB_REF_NAME}`;
+  }
+  return `https://api.github.com/repos/${REPO}/releases/latest`;
+}
+
 async function main() {
   const headers = { Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+  const response = await fetch(releaseUrl(), {
     headers,
   });
   if (!response.ok) {

@@ -4,7 +4,7 @@ export const links = {
   docs: 'https://docs.rocket.numericlabs.io',
   license: 'https://github.com/Snehal1112/rocket/blob/main/LICENSE',
   benchmarks: 'https://github.com/Snehal1112/rocket/blob/main/docs/engineering/benchmarks.md',
-  contactEmail: 'snehal.dangroshiya@numericlabs.io',
+  contactEmail: 'rocket@numericlabs.io',
 } as const;
 
 // Anchor targets used by the nav and the in-page links.
